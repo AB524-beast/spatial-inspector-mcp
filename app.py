@@ -744,4 +744,13 @@ if __name__ == "__main__":
     allowed = [str(_BASE_TMP_DIR.resolve())]
     if _GENERATED_DIR.exists():
         allowed.append(str(_GENERATED_DIR.resolve()))
-    demo.launch(allowed_paths=allowed)
+    server_name = os.getenv("GRADIO_SERVER_NAME", "127.0.0.1")
+    port_raw = os.getenv("PORT") or os.getenv("GRADIO_SERVER_PORT")
+    server_port = int(port_raw) if port_raw else None
+    share = os.getenv("GRADIO_SHARE", "").lower() in ("1", "true", "yes")
+    demo.launch(
+        server_name=server_name,
+        server_port=server_port,
+        share=share,
+        allowed_paths=allowed,
+    )

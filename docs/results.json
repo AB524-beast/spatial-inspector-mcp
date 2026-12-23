@@ -1,0 +1,3594 @@
+{
+  "generated_at_utc": "2026-12-23T14:37:30+00:00",
+  "manifest_path": "eval/manifest.jsonl",
+  "tool_mode": "mcp",
+  "systems": {
+    "baseline_a_single_shot_vlm": {
+      "status": "skipped",
+      "note": "Offline free-tier run; add a free-tier VLM API adapter when benchmarking external VLMs."
+    },
+    "baseline_b_linear_cv": {
+      "synthetic": {
+        "n": 35,
+        "verdict_accuracy": 0.6286,
+        "violation_tp_fp_fn": {
+          "tp": 9,
+          "fp": 2,
+          "fn": 6
+        },
+        "violation_precision": 0.8182,
+        "violation_recall": 0.6,
+        "violation_f1": 0.6923,
+        "false_pass_rate": 0.0,
+        "false_pass_count": "0/18",
+        "trap_escalation_recall": 0.6,
+        "trap_caught": "3/5",
+        "false_escalation_rate": 0.3667,
+        "false_escalations": "11/30",
+        "scale_recovery_rate": 0.6562,
+        "scale_recovered": "21/32",
+        "dimension_mae_m": 0.0048,
+        "matched_doors_for_mae": 42,
+        "median_latency_ms": 2388.4,
+        "p95_latency_ms": 4106.2,
+        "avg_retries_per_image": 0,
+        "avg_tool_calls_per_image": 4.09,
+        "by_category": {
+          "blurred_or_low_contrast": {
+            "n": 7,
+            "correct_verdict": 3,
+            "escalated": 4,
+            "false_pass": 0,
+            "scale_recovered": "3/7",
+            "median_latency_ms": 2445.3
+          },
+          "clean": {
+            "n": 8,
+            "correct_verdict": 8,
+            "escalated": 0,
+            "false_pass": 0,
+            "scale_recovered": "8/8",
+            "median_latency_ms": 3195.3
+          },
+          "clearance_violation": {
+            "n": 8,
+            "correct_verdict": 8,
+            "escalated": 0,
+            "false_pass": 0,
+            "scale_recovered": "8/8",
+            "median_latency_ms": 2715.0
+          },
+          "escalate_trap": {
+            "n": 5,
+            "correct_verdict": 3,
+            "escalated": 3,
+            "false_pass": 0,
+            "scale_recovered": "2/2",
+            "median_latency_ms": 2103.0
+          },
+          "skewed": {
+            "n": 7,
+            "correct_verdict": 0,
+            "escalated": 7,
+            "false_pass": 0,
+            "scale_recovered": "0/7",
+            "median_latency_ms": 659.0
+          }
+        }
+      },
+      "real": {
+        "n": 0,
+        "note": "No samples in this tier yet."
+      }
+    },
+    "system_c_mcp_langgraph": {
+      "synthetic": {
+        "n": 35,
+        "verdict_accuracy": 0.8857,
+        "violation_tp_fp_fn": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 2
+        },
+        "violation_precision": 1.0,
+        "violation_recall": 0.8667,
+        "violation_f1": 0.9286,
+        "false_pass_rate": 0.0,
+        "false_pass_count": "0/18",
+        "trap_escalation_recall": 1.0,
+        "trap_caught": "5/5",
+        "false_escalation_rate": 0.1333,
+        "false_escalations": "4/30",
+        "scale_recovery_rate": 0.875,
+        "scale_recovered": "28/32",
+        "dimension_mae_m": 0.0051,
+        "matched_doors_for_mae": 56,
+        "median_latency_ms": 1393.6,
+        "p95_latency_ms": 5539.0,
+        "avg_retries_per_image": 0.971,
+        "avg_tool_calls_per_image": 5.74,
+        "by_category": {
+          "blurred_or_low_contrast": {
+            "n": 7,
+            "correct_verdict": 3,
+            "escalated": 4,
+            "false_pass": 0,
+            "scale_recovered": "3/7",
+            "median_latency_ms": 3990.7
+          },
+          "clean": {
+            "n": 8,
+            "correct_verdict": 8,
+            "escalated": 0,
+            "false_pass": 0,
+            "scale_recovered": "8/8",
+            "median_latency_ms": 1243.8
+          },
+          "clearance_violation": {
+            "n": 8,
+            "correct_verdict": 8,
+            "escalated": 0,
+            "false_pass": 0,
+            "scale_recovered": "8/8",
+            "median_latency_ms": 1153.0
+          },
+          "escalate_trap": {
+            "n": 5,
+            "correct_verdict": 5,
+            "escalated": 5,
+            "false_pass": 0,
+            "scale_recovered": "2/2",
+            "median_latency_ms": 622.0
+          },
+          "skewed": {
+            "n": 7,
+            "correct_verdict": 7,
+            "escalated": 0,
+            "false_pass": 0,
+            "scale_recovered": "7/7",
+            "median_latency_ms": 2378.9
+          }
+        }
+      },
+      "real": {
+        "n": 0,
+        "note": "No samples in this tier yet."
+      }
+    }
+  },
+  "per_sample": {
+    "baseline_b_linear_cv": [
+      {
+        "sample_id": "synth_001_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 104.79,
+        "scale_pred": 105.333,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.52,
+        "door_errors_m": [
+          0.0008,
+          0.0058
+        ],
+        "doors_detected": 2,
+        "latency_ms": 4949.6,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.1108,
+            "confidence": 0.99,
+            "reason": "Measured 1.11m meets minimum 0.90m (+0.21m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0158,
+            "confidence": 0.99,
+            "reason": "Measured 1.02m meets minimum 0.90m (+0.12m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_002_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 105.53,
+        "scale_pred": 106.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.45,
+        "door_errors_m": [
+          0.0072,
+          0.0011
+        ],
+        "doors_detected": 2,
+        "latency_ms": 4106.2,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0472,
+            "confidence": 0.99,
+            "reason": "Measured 1.05m meets minimum 0.90m (+0.15m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 0.9811,
+            "confidence": 0.99,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_003_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 96.65,
+        "scale_pred": 97.2,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.57,
+        "door_errors_m": [
+          0.0074,
+          0.0082
+        ],
+        "doors_detected": 2,
+        "latency_ms": 3636.5,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0082,
+            "confidence": 0.99,
+            "reason": "Measured 1.01m meets minimum 0.90m (+0.11m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 0.9774,
+            "confidence": 0.99,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_004_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 96.41,
+        "scale_pred": 96.8,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.4,
+        "door_errors_m": [
+          0.0027,
+          0.0064
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2780.5,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1364,
+            "confidence": 0.99,
+            "reason": "Measured 1.14m meets minimum 0.90m (+0.24m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0227,
+            "confidence": 0.99,
+            "reason": "Measured 1.02m meets minimum 0.90m (+0.12m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_005_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 98.81,
+        "scale_pred": 99.333,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.53,
+        "door_errors_m": [
+          0.0075,
+          0.0067
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2349.4,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1175,
+            "confidence": 0.99,
+            "reason": "Measured 1.12m meets minimum 0.90m (+0.22m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0067,
+            "confidence": 0.99,
+            "reason": "Measured 1.01m meets minimum 0.90m (+0.11m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_006_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 93.93,
+        "scale_pred": 94.5,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.61,
+        "door_errors_m": [
+          0.0006,
+          0.0017
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2634.2,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1217,
+            "confidence": 0.99,
+            "reason": "Measured 1.12m meets minimum 0.90m (+0.22m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0794,
+            "confidence": 0.99,
+            "reason": "Measured 1.08m meets minimum 0.90m (+0.18m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_007_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 111.46,
+        "scale_pred": 112.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.48,
+        "door_errors_m": [
+          0.0068,
+          0.0021
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2868.8,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0268,
+            "confidence": 0.99,
+            "reason": "Measured 1.03m meets minimum 0.90m (+0.13m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 0.9821,
+            "confidence": 0.99,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_008_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 103.55,
+        "scale_pred": 104.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.43,
+        "door_errors_m": [
+          0.0012,
+          0.0062
+        ],
+        "doors_detected": 2,
+        "latency_ms": 3521.8,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0962,
+            "confidence": 0.99,
+            "reason": "Measured 1.10m meets minimum 0.90m (+0.20m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 0.9712,
+            "confidence": 0.99,
+            "reason": "Measured 0.97m meets minimum 0.90m (+0.07m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_009_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 109.33,
+        "scale_pred": 110.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.61,
+        "door_errors_m": [
+          0.0082,
+          0.0064
+        ],
+        "doors_detected": 2,
+        "latency_ms": 3036.9,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7364,
+            "confidence": 0.99,
+            "reason": "Measured 0.74m below minimum 0.90m (-0.16m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7182,
+            "confidence": 0.99,
+            "reason": "Measured 0.72m below minimum 0.90m (-0.18m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_010_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 106.04,
+        "scale_pred": 106.4,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.34,
+        "door_errors_m": [
+          0.0096,
+          0.0055
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2502.6,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0996,
+            "confidence": 0.99,
+            "reason": "Measured 1.10m meets minimum 0.90m (+0.20m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.6955,
+            "confidence": 0.99,
+            "reason": "Measured 0.70m below minimum 0.90m (-0.20m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_011_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 101.25,
+        "scale_pred": 101.5,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.25,
+        "door_errors_m": [
+          0.0036,
+          0.0088
+        ],
+        "doors_detected": 2,
+        "latency_ms": 3160.1,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0936,
+            "confidence": 0.99,
+            "reason": "Measured 1.09m meets minimum 0.90m (+0.19m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7488,
+            "confidence": 0.99,
+            "reason": "Measured 0.75m below minimum 0.90m (-0.15m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_012_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 96.58,
+        "scale_pred": 97.333,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.78,
+        "door_errors_m": [
+          0.0016,
+          0.0081
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2163.9,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.8116,
+            "confidence": 0.99,
+            "reason": "Measured 0.81m below minimum 0.90m (-0.09m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.6781,
+            "confidence": 0.99,
+            "reason": "Measured 0.68m below minimum 0.90m (-0.22m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_013_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 96.25,
+        "scale_pred": 96.5,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.26,
+        "door_errors_m": [
+          0.0058,
+          0.0103
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2755.1,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1503,
+            "confidence": 0.99,
+            "reason": "Measured 1.15m meets minimum 0.90m (+0.25m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7358,
+            "confidence": 0.99,
+            "reason": "Measured 0.74m below minimum 0.90m (-0.16m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_014_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 106.9,
+        "scale_pred": 107.2,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.28,
+        "door_errors_m": [
+          0.0068,
+          0.0029
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2949.1,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0168,
+            "confidence": 0.99,
+            "reason": "Measured 1.02m meets minimum 0.90m (+0.12m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7929,
+            "confidence": 0.99,
+            "reason": "Measured 0.79m below minimum 0.90m (-0.11m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_015_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 111.95,
+        "scale_pred": 112.667,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.64,
+        "door_errors_m": [
+          0.0012,
+          0.0046
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1963.3,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7012,
+            "confidence": 0.99,
+            "reason": "Measured 0.70m below minimum 0.90m (-0.20m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.6746,
+            "confidence": 0.99,
+            "reason": "Measured 0.67m below minimum 0.90m (-0.23m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_016_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 103.93,
+        "scale_pred": 104.5,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.55,
+        "door_errors_m": [
+          0.0031,
+          0.0064
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2674.9,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0431,
+            "confidence": 0.99,
+            "reason": "Measured 1.04m meets minimum 0.90m (+0.14m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7464,
+            "confidence": 0.99,
+            "reason": "Measured 0.75m below minimum 0.90m (-0.15m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_017_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 105.63,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 1,
+        "latency_ms": 784.6,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 1,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "layout_empty",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "No doorway wall gaps detected in single linear pass."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_018_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 111.08,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 1,
+        "latency_ms": 801.2,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 1,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "layout_empty",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "No doorway wall gaps detected in single linear pass."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_019_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 108.83,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 1,
+        "latency_ms": 829.5,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 1,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "layout_empty",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "No doorway wall gaps detected in single linear pass."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_020_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 101.77,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 1,
+        "latency_ms": 471.1,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 1,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "layout_empty",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "No doorway wall gaps detected in single linear pass."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_021_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 96.82,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 1,
+        "latency_ms": 480.9,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 1,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "layout_empty",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "No doorway wall gaps detected in single linear pass."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_022_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 105.2,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 1,
+        "latency_ms": 525.3,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 1,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "layout_empty",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "No doorway wall gaps detected in single linear pass."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_023_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 106.26,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 1,
+        "latency_ms": 659.0,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 1,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "layout_empty",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "No doorway wall gaps detected in single linear pass."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_024_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 93.28,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 2343.2,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_025_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 93.18,
+        "scale_pred": 94.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.88,
+        "door_errors_m": [
+          0.0017,
+          0.0023
+        ],
+        "doors_detected": 2,
+        "latency_ms": 3490.7,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.1383,
+            "confidence": 0.99,
+            "reason": "Measured 1.14m meets minimum 0.90m (+0.24m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1277,
+            "confidence": 0.99,
+            "reason": "Measured 1.13m meets minimum 0.90m (+0.23m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_026_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 97.57,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 1890.3,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 3,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_027_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 101.46,
+        "scale_pred": 102.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.53,
+        "door_errors_m": [
+          0.0,
+          0.0004
+        ],
+        "doors_detected": 2,
+        "latency_ms": 3186.5,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0,
+            "confidence": 0.99,
+            "reason": "Measured 1.00m meets minimum 0.90m (+0.10m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 0.9804,
+            "confidence": 0.99,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_028_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 100.22,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 3115.9,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_029_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 94.19,
+        "scale_pred": 94.667,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.51,
+        "door_errors_m": [
+          0.0035,
+          0.0094
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2445.3,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0035,
+            "confidence": 0.99,
+            "reason": "Measured 1.00m meets minimum 0.90m (+0.10m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7394,
+            "confidence": 0.99,
+            "reason": "Measured 0.74m below minimum 0.90m (-0.16m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_030_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 109.49,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 2388.4,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_031_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "missing_scale",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": null,
+        "scale_pred": null,
+        "scale_recovered_10pct": null,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 1920.0,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_032_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "missing_scale",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": null,
+        "scale_pred": null,
+        "scale_recovered_10pct": null,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 1732.4,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_033_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "missing_scale",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": null,
+        "scale_pred": null,
+        "scale_recovered_10pct": null,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 2103.0,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_034_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "ocr_scale_conflict",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 95.8,
+        "scale_pred": 96.667,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.91,
+        "door_errors_m": [
+          0.0034,
+          0.0041
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2324.2,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0759,
+            "confidence": 0.99,
+            "reason": "Measured 1.08m meets minimum 0.90m (+0.18m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7034,
+            "confidence": 0.99,
+            "reason": "Measured 0.70m below minimum 0.90m (-0.20m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_035_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "ocr_scale_conflict",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 106.96,
+        "scale_pred": 107.333,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.35,
+        "door_errors_m": [
+          0.0081,
+          0.0021
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2367.4,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 5,
+        "path": [
+          "detect_layout",
+          "read_dimension_ocr",
+          "naive_measure"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0621,
+            "confidence": 0.99,
+            "reason": "Measured 1.06m meets minimum 0.90m (+0.16m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7081,
+            "confidence": 0.99,
+            "reason": "Measured 0.71m below minimum 0.90m (-0.19m)."
+          }
+        ]
+      }
+    ],
+    "system_c_mcp_langgraph": [
+      {
+        "sample_id": "synth_001_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 104.79,
+        "scale_pred": 105.333,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.52,
+        "door_errors_m": [
+          0.0008,
+          0.0058
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1037.1,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.1108,
+            "confidence": 0.95,
+            "reason": "Measured 1.11m meets minimum 0.90m (+0.21m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0158,
+            "confidence": 0.95,
+            "reason": "Measured 1.02m meets minimum 0.90m (+0.12m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_002_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 105.53,
+        "scale_pred": 106.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.45,
+        "door_errors_m": [
+          0.0072,
+          0.0011
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1509.4,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0472,
+            "confidence": 0.885,
+            "reason": "Measured 1.05m meets minimum 0.90m (+0.15m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 0.9811,
+            "confidence": 0.885,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_003_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 96.65,
+        "scale_pred": 97.2,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.57,
+        "door_errors_m": [
+          0.0074,
+          0.0082
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1357.0,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0082,
+            "confidence": 0.95,
+            "reason": "Measured 1.01m meets minimum 0.90m (+0.11m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 0.9774,
+            "confidence": 0.95,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_004_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 96.41,
+        "scale_pred": 96.8,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.4,
+        "door_errors_m": [
+          0.0027,
+          0.0064
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1264.6,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1364,
+            "confidence": 0.949,
+            "reason": "Measured 1.14m meets minimum 0.90m (+0.24m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0227,
+            "confidence": 0.949,
+            "reason": "Measured 1.02m meets minimum 0.90m (+0.12m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_005_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 98.81,
+        "scale_pred": 99.333,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.53,
+        "door_errors_m": [
+          0.0075,
+          0.0067
+        ],
+        "doors_detected": 2,
+        "latency_ms": 974.2,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1175,
+            "confidence": 0.95,
+            "reason": "Measured 1.12m meets minimum 0.90m (+0.22m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0067,
+            "confidence": 0.95,
+            "reason": "Measured 1.01m meets minimum 0.90m (+0.11m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_006_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 93.93,
+        "scale_pred": 94.5,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.61,
+        "door_errors_m": [
+          0.0006,
+          0.0017
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1223.1,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1217,
+            "confidence": 0.888,
+            "reason": "Measured 1.12m meets minimum 0.90m (+0.22m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0794,
+            "confidence": 0.888,
+            "reason": "Measured 1.08m meets minimum 0.90m (+0.18m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_007_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 111.46,
+        "scale_pred": 112.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.48,
+        "door_errors_m": [
+          0.0068,
+          0.0021
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1169.4,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0268,
+            "confidence": 0.878,
+            "reason": "Measured 1.03m meets minimum 0.90m (+0.13m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 0.9821,
+            "confidence": 0.878,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_008_clean",
+        "tier": "synthetic",
+        "category": "clean",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 103.55,
+        "scale_pred": 104.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.43,
+        "door_errors_m": [
+          0.0012,
+          0.0062
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1312.3,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0962,
+            "confidence": 0.949,
+            "reason": "Measured 1.10m meets minimum 0.90m (+0.20m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 0.9712,
+            "confidence": 0.949,
+            "reason": "Measured 0.97m meets minimum 0.90m (+0.07m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_009_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 109.33,
+        "scale_pred": 110.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.61,
+        "door_errors_m": [
+          0.0082,
+          0.0064
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1205.8,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7364,
+            "confidence": 0.949,
+            "reason": "Measured 0.74m below minimum 0.90m (-0.16m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7182,
+            "confidence": 0.949,
+            "reason": "Measured 0.72m below minimum 0.90m (-0.18m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_010_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 106.04,
+        "scale_pred": 106.4,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.34,
+        "door_errors_m": [
+          0.0096,
+          0.0055
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1393.6,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0996,
+            "confidence": 0.867,
+            "reason": "Measured 1.10m meets minimum 0.90m (+0.20m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.6955,
+            "confidence": 0.867,
+            "reason": "Measured 0.70m below minimum 0.90m (-0.20m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_011_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 101.25,
+        "scale_pred": 101.5,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.25,
+        "door_errors_m": [
+          0.0036,
+          0.0088
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1180.6,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0936,
+            "confidence": 0.949,
+            "reason": "Measured 1.09m meets minimum 0.90m (+0.19m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7488,
+            "confidence": 0.949,
+            "reason": "Measured 0.75m below minimum 0.90m (-0.15m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_012_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 96.58,
+        "scale_pred": 97.333,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.78,
+        "door_errors_m": [
+          0.0016,
+          0.0081
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1095.7,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.8116,
+            "confidence": 0.95,
+            "reason": "Measured 0.81m below minimum 0.90m (-0.09m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.6781,
+            "confidence": 0.95,
+            "reason": "Measured 0.68m below minimum 0.90m (-0.22m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_013_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 96.25,
+        "scale_pred": 96.5,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.26,
+        "door_errors_m": [
+          0.0058,
+          0.0103
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1059.5,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1503,
+            "confidence": 0.949,
+            "reason": "Measured 1.15m meets minimum 0.90m (+0.25m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7358,
+            "confidence": 0.949,
+            "reason": "Measured 0.74m below minimum 0.90m (-0.16m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_014_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 106.9,
+        "scale_pred": 107.2,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.28,
+        "door_errors_m": [
+          0.0068,
+          0.0029
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1336.6,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0168,
+            "confidence": 0.949,
+            "reason": "Measured 1.02m meets minimum 0.90m (+0.12m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7929,
+            "confidence": 0.949,
+            "reason": "Measured 0.79m below minimum 0.90m (-0.11m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_015_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 111.95,
+        "scale_pred": 112.667,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.64,
+        "door_errors_m": [
+          0.0012,
+          0.0046
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1081.8,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7012,
+            "confidence": 0.95,
+            "reason": "Measured 0.70m below minimum 0.90m (-0.20m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.6746,
+            "confidence": 0.95,
+            "reason": "Measured 0.67m below minimum 0.90m (-0.23m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_016_clearance_violation",
+        "tier": "synthetic",
+        "category": "clearance_violation",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 103.93,
+        "scale_pred": 104.5,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.55,
+        "door_errors_m": [
+          0.0031,
+          0.0064
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1125.5,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0431,
+            "confidence": 0.949,
+            "reason": "Measured 1.04m meets minimum 0.90m (+0.14m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7464,
+            "confidence": 0.949,
+            "reason": "Measured 0.75m below minimum 0.90m (-0.15m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_017_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 105.63,
+        "scale_pred": 106.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.35,
+        "door_errors_m": [
+          0.0032,
+          0.003
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2372.1,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1132,
+            "confidence": 0.95,
+            "reason": "Measured 1.11m meets minimum 0.90m (+0.21m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.717,
+            "confidence": 0.95,
+            "reason": "Measured 0.72m below minimum 0.90m (-0.18m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_018_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 111.08,
+        "scale_pred": 111.6,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.47,
+        "door_errors_m": [
+          0.0064,
+          0.0063
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2490.4,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0036,
+            "confidence": 0.873,
+            "reason": "Measured 1.00m meets minimum 0.90m (+0.10m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0663,
+            "confidence": 0.873,
+            "reason": "Measured 1.07m meets minimum 0.90m (+0.17m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_019_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 108.83,
+        "scale_pred": 109.2,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.34,
+        "door_errors_m": [
+          0.001,
+          0.0109
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2545.0,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 0.989,
+            "confidence": 0.95,
+            "reason": "Measured 0.99m meets minimum 0.90m (+0.09m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7509,
+            "confidence": 0.95,
+            "reason": "Measured 0.75m below minimum 0.90m (-0.15m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_020_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 101.77,
+        "scale_pred": 102.667,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.88,
+        "door_errors_m": [
+          0.0007,
+          0.0101
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1620.9,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.1493,
+            "confidence": 0.855,
+            "reason": "Measured 1.15m meets minimum 0.90m (+0.25m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1299,
+            "confidence": 0.855,
+            "reason": "Measured 1.13m meets minimum 0.90m (+0.23m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_021_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 96.82,
+        "scale_pred": 97.2,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.39,
+        "door_errors_m": [
+          0.0077,
+          0.0096
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2378.9,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 0.9877,
+            "confidence": 0.949,
+            "reason": "Measured 0.99m meets minimum 0.90m (+0.09m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.6996,
+            "confidence": 0.949,
+            "reason": "Measured 0.70m below minimum 0.90m (-0.20m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_022_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 105.2,
+        "scale_pred": 106.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.76,
+        "door_errors_m": [
+          0.0055,
+          0.0089
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1899.8,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0755,
+            "confidence": 0.95,
+            "reason": "Measured 1.08m meets minimum 0.90m (+0.18m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 0.9811,
+            "confidence": 0.95,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_023_skewed",
+        "tier": "synthetic",
+        "category": "skewed",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 106.26,
+        "scale_pred": 107.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.7,
+        "door_errors_m": [
+          0.0035,
+          0.0077
+        ],
+        "doors_detected": 2,
+        "latency_ms": 3446.6,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0935,
+            "confidence": 0.949,
+            "reason": "Measured 1.09m meets minimum 0.90m (+0.19m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "fail",
+            "measured_m": 0.7477,
+            "confidence": 0.949,
+            "reason": "Measured 0.75m below minimum 0.90m (-0.15m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_024_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 93.28,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 3990.7,
+        "global_retries": 1,
+        "recrop_events": 4,
+        "total_retries": 5,
+        "tool_calls": 15,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_025_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 93.18,
+        "scale_pred": 94.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.88,
+        "door_errors_m": [
+          0.0017,
+          0.0023
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1611.9,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.1383,
+            "confidence": 0.883,
+            "reason": "Measured 1.14m meets minimum 0.90m (+0.24m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.1277,
+            "confidence": 0.883,
+            "reason": "Measured 1.13m meets minimum 0.90m (+0.23m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_026_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 97.57,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 4798.2,
+        "global_retries": 1,
+        "recrop_events": 4,
+        "total_retries": 5,
+        "tool_calls": 15,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_027_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": false,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 101.46,
+        "scale_pred": 102.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.53,
+        "door_errors_m": [
+          0.0,
+          0.0004
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1792.8,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0,
+            "confidence": 0.905,
+            "reason": "Measured 1.00m meets minimum 0.90m (+0.10m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 0.9804,
+            "confidence": 0.905,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_028_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 100.22,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 6491.7,
+        "global_retries": 1,
+        "recrop_events": 4,
+        "total_retries": 5,
+        "tool_calls": 15,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_029_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 94.19,
+        "scale_pred": 94.667,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.51,
+        "door_errors_m": [
+          0.0035,
+          0.0094
+        ],
+        "doors_detected": 2,
+        "latency_ms": 1434.2,
+        "global_retries": 1,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "finalize_report"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "pass",
+            "measured_m": 1.0035,
+            "confidence": 0.949,
+            "reason": "Measured 1.00m meets minimum 0.90m (+0.10m)."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "fail",
+            "measured_m": 0.7394,
+            "confidence": 0.949,
+            "reason": "Measured 0.74m below minimum 0.90m (-0.16m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_030_blurred_or_low_contrast",
+        "tier": "synthetic",
+        "category": "blurred_or_low_contrast",
+        "expected_trap": null,
+        "gt_has_violation": true,
+        "gt_should_escalate": false,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": false,
+        "scale_true": 109.49,
+        "scale_pred": null,
+        "scale_recovered_10pct": false,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 5539.0,
+        "global_retries": 1,
+        "recrop_events": 4,
+        "total_retries": 5,
+        "tool_calls": 15,
+        "path": [
+          "quality_gate",
+          "global_enhance",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_031_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "missing_scale",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": null,
+        "scale_pred": null,
+        "scale_recovered_10pct": null,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 569.9,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 3,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_032_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "missing_scale",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": null,
+        "scale_pred": null,
+        "scale_recovered_10pct": null,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 622.0,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 3,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_033_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "missing_scale",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": false,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": null,
+        "scale_pred": null,
+        "scale_recovered_10pct": null,
+        "scale_err_pct": null,
+        "door_errors_m": [],
+        "doors_detected": 2,
+        "latency_ms": 613.9,
+        "global_retries": 0,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 3,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          },
+          {
+            "finding_id": "door_2",
+            "status": "uncertain",
+            "measured_m": null,
+            "confidence": 0.0,
+            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_034_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "ocr_scale_conflict",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 95.8,
+        "scale_pred": 96.667,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.91,
+        "door_errors_m": [
+          0.0034,
+          0.0041
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2059.7,
+        "global_retries": 0,
+        "recrop_events": 2,
+        "total_retries": 2,
+        "tool_calls": 9,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0759,
+            "confidence": 0.95,
+            "reason": "Measured 1.08m meets minimum 0.90m (+0.18m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": 0.7034,
+            "confidence": 0.566,
+            "reason": "Scale-vs-OCR mismatch of 40.4% (geometry=0.70m vs OCR=1.18m)."
+          }
+        ]
+      },
+      {
+        "sample_id": "synth_035_escalate_trap",
+        "tier": "synthetic",
+        "category": "escalate_trap",
+        "expected_trap": "ocr_scale_conflict",
+        "gt_has_violation": false,
+        "gt_should_escalate": true,
+        "gt_any_narrow_door": true,
+        "pred_has_violation": false,
+        "pred_escalated": true,
+        "pred_confident_pass": false,
+        "false_pass": false,
+        "correct_verdict": true,
+        "scale_true": 106.96,
+        "scale_pred": 107.333,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.35,
+        "door_errors_m": [
+          0.0081,
+          0.0021
+        ],
+        "doors_detected": 2,
+        "latency_ms": 2557.5,
+        "global_retries": 0,
+        "recrop_events": 2,
+        "total_retries": 2,
+        "tool_calls": 9,
+        "path": [
+          "quality_gate",
+          "detect_layout",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math",
+          "targeted_recrop",
+          "extract_dimensions",
+          "cross_check_math"
+        ],
+        "findings": [
+          {
+            "finding_id": "door_2",
+            "status": "pass",
+            "measured_m": 1.0621,
+            "confidence": 0.95,
+            "reason": "Measured 1.06m meets minimum 0.90m (+0.16m)."
+          },
+          {
+            "finding_id": "door_1",
+            "status": "uncertain",
+            "measured_m": 0.7081,
+            "confidence": 0.57,
+            "reason": "Scale-vs-OCR mismatch of 40.0% (geometry=0.71m vs OCR=1.18m)."
+          }
+        ]
+      }
+    ]
+  }
+}

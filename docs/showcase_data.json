@@ -1,0 +1,1160 @@
+{
+  "samples": [
+    {
+      "key": "clean",
+      "label": "Clean Plan",
+      "blurb": "Single-pass verification with zero wasted retries",
+      "sample_id": "synth_001_clean",
+      "category": "clean",
+      "rule_min_door_m": 0.9,
+      "scale_true": 104.79,
+      "scale_px_per_meter": 105.333,
+      "scale_confidence": 0.95,
+      "quality": {
+        "ok": true,
+        "image_path": "eval/generated/synth_001_clean.png",
+        "width": 1000,
+        "height": 800,
+        "blur_score": 937.29,
+        "contrast_std": 50.46,
+        "skew_angle_deg": 0.0,
+        "pass_quality": true,
+        "issues": [],
+        "error": null
+      },
+      "interrupted": false,
+      "findings": [
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.1108,
+          "threshold_m": 0.9,
+          "confidence": 0.95,
+          "bbox": {
+            "x1": 0.241,
+            "y1": 0.6775,
+            "x2": 0.382,
+            "y2": 0.7225
+          },
+          "reason": "Measured 1.11m meets minimum 0.90m (+0.21m)."
+        },
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.0158,
+          "threshold_m": 0.9,
+          "confidence": 0.95,
+          "bbox": {
+            "x1": 0.482,
+            "y1": 0.3325,
+            "x2": 0.518,
+            "y2": 0.49625
+          },
+          "reason": "Measured 1.02m meets minimum 0.90m (+0.12m)."
+        }
+      ],
+      "assets": {
+        "input": "./assets/clean_input.png",
+        "enhanced": null,
+        "overlay": "./assets/clean_overlay.png",
+        "resumed_overlay": null
+      },
+      "trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 67.9,
+          "detail": "pass=True | issues=[] | blur=937.29 | skew=0.0 deg"
+        },
+        {
+          "step": 2,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 3048.0,
+          "detail": "scale=105.333 px/m | doors=2 | text_rois=5"
+        },
+        {
+          "step": 3,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 0.0,
+          "detail": "0 OCR call(s)"
+        },
+        {
+          "step": 4,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 7.2,
+          "detail": "door_1=pass (1.1108m); door_2=pass (1.0158m)"
+        },
+        {
+          "step": 5,
+          "node": "finalize_report",
+          "tool": "render_annotated_overlay",
+          "latency_ms": 37.6,
+          "detail": "legend={'pass': 2, 'fail': 0, 'uncertain': 0}"
+        }
+      ],
+      "crops": []
+    },
+    {
+      "key": "violation",
+      "label": "Narrow Door",
+      "blurb": "Detects sub-0.90m doorway clearance failure",
+      "sample_id": "synth_009_clearance_violation",
+      "category": "clearance_violation",
+      "rule_min_door_m": 0.9,
+      "scale_true": 109.33,
+      "scale_px_per_meter": 110.0,
+      "scale_confidence": 0.949,
+      "quality": {
+        "ok": true,
+        "image_path": "eval/generated/synth_009_clearance_violation.png",
+        "width": 1000,
+        "height": 800,
+        "blur_score": 967.82,
+        "contrast_std": 51.34,
+        "skew_angle_deg": 0.0,
+        "pass_quality": true,
+        "issues": [],
+        "error": null
+      },
+      "interrupted": false,
+      "findings": [
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "fail",
+          "measured_m": 0.7364,
+          "threshold_m": 0.9,
+          "confidence": 0.949,
+          "bbox": {
+            "x1": 0.482,
+            "y1": 0.34875,
+            "x2": 0.518,
+            "y2": 0.48
+          },
+          "reason": "Measured 0.74m below minimum 0.90m (-0.16m)."
+        },
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "fail",
+          "measured_m": 0.7182,
+          "threshold_m": 0.9,
+          "confidence": 0.949,
+          "bbox": {
+            "x1": 0.26,
+            "y1": 0.6775,
+            "x2": 0.363,
+            "y2": 0.7225
+          },
+          "reason": "Measured 0.72m below minimum 0.90m (-0.18m)."
+        }
+      ],
+      "assets": {
+        "input": "./assets/violation_input.png",
+        "enhanced": null,
+        "overlay": "./assets/violation_overlay.png",
+        "resumed_overlay": null
+      },
+      "trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 41.2,
+          "detail": "pass=True | issues=[] | blur=967.82 | skew=0.0 deg"
+        },
+        {
+          "step": 2,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 2427.7,
+          "detail": "scale=110.0 px/m | doors=2 | text_rois=5"
+        },
+        {
+          "step": 3,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 0.0,
+          "detail": "0 OCR call(s)"
+        },
+        {
+          "step": 4,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 11.7,
+          "detail": "door_2=fail (0.7364m); door_1=fail (0.7182m)"
+        },
+        {
+          "step": 5,
+          "node": "finalize_report",
+          "tool": "render_annotated_overlay",
+          "latency_ms": 45.9,
+          "detail": "legend={'pass': 0, 'fail': 2, 'uncertain': 0}"
+        }
+      ],
+      "crops": []
+    },
+    {
+      "key": "skewed",
+      "label": "Skewed Recovery",
+      "blurb": "Deskews rotated scan and recovers scale + doors",
+      "sample_id": "synth_017_skewed",
+      "category": "skewed",
+      "rule_min_door_m": 0.9,
+      "scale_true": 105.63,
+      "scale_px_per_meter": 106.0,
+      "scale_confidence": 0.95,
+      "quality": {
+        "ok": true,
+        "image_path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\spatial_inspector\\crop_deskew_38249572.png",
+        "width": 1198,
+        "height": 1048,
+        "blur_score": 272.77,
+        "contrast_std": 41.08,
+        "skew_angle_deg": 0.0,
+        "pass_quality": true,
+        "issues": [],
+        "error": null
+      },
+      "interrupted": false,
+      "findings": [
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.1132,
+          "threshold_m": 0.9,
+          "confidence": 0.95,
+          "bbox": {
+            "x1": 0.48164,
+            "y1": 0.3645,
+            "x2": 0.51753,
+            "y2": 0.50573
+          },
+          "reason": "Measured 1.11m meets minimum 0.90m (+0.21m)."
+        },
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "fail",
+          "measured_m": 0.717,
+          "threshold_m": 0.9,
+          "confidence": 0.95,
+          "bbox": {
+            "x1": 0.298,
+            "y1": 0.63168,
+            "x2": 0.38648,
+            "y2": 0.67366
+          },
+          "reason": "Measured 0.72m below minimum 0.90m (-0.18m)."
+        }
+      ],
+      "assets": {
+        "input": "./assets/skewed_input.png",
+        "enhanced": "./assets/skewed_enhanced.png",
+        "overlay": "./assets/skewed_overlay.png",
+        "resumed_overlay": null
+      },
+      "trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 80.4,
+          "detail": "pass=False | issues=['skewed'] | blur=495.98 | skew=-7.07 deg"
+        },
+        {
+          "step": 2,
+          "node": "global_enhance",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 219.3,
+          "detail": "ops=['deskew_-7.07deg'] -> post_issues=[]"
+        },
+        {
+          "step": 3,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 3127.1,
+          "detail": "scale=106.0 px/m | doors=2 | text_rois=5"
+        },
+        {
+          "step": 4,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 0.0,
+          "detail": "0 OCR call(s)"
+        },
+        {
+          "step": 5,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 10.1,
+          "detail": "door_2=pass (1.1132m); door_1=fail (0.717m)"
+        },
+        {
+          "step": 6,
+          "node": "finalize_report",
+          "tool": "render_annotated_overlay",
+          "latency_ms": 66.8,
+          "detail": "legend={'pass': 1, 'fail': 1, 'uncertain': 0}"
+        }
+      ],
+      "crops": [
+        {
+          "src": "./assets/skewed_crop_0.png",
+          "caption": "Step 2: global_enhance (deskew_-7.07deg)"
+        }
+      ]
+    },
+    {
+      "key": "low_contrast",
+      "label": "Low Contrast",
+      "blurb": "Global CLAHE enhancement restores readable scale",
+      "sample_id": "synth_025_blurred_or_low_contrast",
+      "category": "blurred_or_low_contrast",
+      "rule_min_door_m": 0.9,
+      "scale_true": 93.18,
+      "scale_px_per_meter": 94.0,
+      "scale_confidence": 0.883,
+      "quality": {
+        "ok": true,
+        "image_path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\spatial_inspector\\crop_upscale_clahe_f2740e64.png",
+        "width": 1000,
+        "height": 800,
+        "blur_score": 138.69,
+        "contrast_std": 14.73,
+        "skew_angle_deg": 0.0,
+        "pass_quality": false,
+        "issues": [
+          "low_contrast"
+        ],
+        "error": null
+      },
+      "interrupted": false,
+      "findings": [
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.1383,
+          "threshold_m": 0.9,
+          "confidence": 0.883,
+          "bbox": {
+            "x1": 0.246,
+            "y1": 0.6775,
+            "x2": 0.377,
+            "y2": 0.7225
+          },
+          "reason": "Measured 1.14m meets minimum 0.90m (+0.24m)."
+        },
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.1277,
+          "threshold_m": 0.9,
+          "confidence": 0.883,
+          "bbox": {
+            "x1": 0.482,
+            "y1": 0.33375,
+            "x2": 0.518,
+            "y2": 0.49625
+          },
+          "reason": "Measured 1.13m meets minimum 0.90m (+0.23m)."
+        }
+      ],
+      "assets": {
+        "input": "./assets/low_contrast_input.png",
+        "enhanced": "./assets/low_contrast_enhanced.png",
+        "overlay": "./assets/low_contrast_overlay.png",
+        "resumed_overlay": null
+      },
+      "trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 57.9,
+          "detail": "pass=False | issues=['blurry', 'low_contrast'] | blur=71.71 | skew=0.0 deg"
+        },
+        {
+          "step": 2,
+          "node": "global_enhance",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 181.4,
+          "detail": "ops=['cubic_upscale_1.00x', 'clahe_lab', 'unsharp_mask'] -> post_issues=['low_contrast']"
+        },
+        {
+          "step": 3,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 1643.9,
+          "detail": "scale=94.0 px/m | doors=2 | text_rois=5"
+        },
+        {
+          "step": 4,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 0.0,
+          "detail": "0 OCR call(s)"
+        },
+        {
+          "step": 5,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 11.3,
+          "detail": "door_1=pass (1.1383m); door_2=pass (1.1277m)"
+        },
+        {
+          "step": 6,
+          "node": "finalize_report",
+          "tool": "render_annotated_overlay",
+          "latency_ms": 51.5,
+          "detail": "legend={'pass': 2, 'fail': 0, 'uncertain': 0}"
+        }
+      ],
+      "crops": [
+        {
+          "src": "./assets/low_contrast_crop_0.png",
+          "caption": "Step 2: global_enhance (cubic_upscale_1.00x, clahe_lab, unsharp_mask)"
+        }
+      ]
+    },
+    {
+      "key": "heavy_blur",
+      "label": "Heavy Blur Trap",
+      "blurb": "Unreadable sigma 2.6-3.6 blur escalates safely",
+      "sample_id": "synth_024_blurred_or_low_contrast",
+      "category": "blurred_or_low_contrast",
+      "rule_min_door_m": 0.9,
+      "scale_true": 93.28,
+      "scale_px_per_meter": null,
+      "scale_confidence": 0.0,
+      "quality": {
+        "ok": true,
+        "image_path": "C:\\Users\\Asus\\AppData\\Local\\Temp\\spatial_inspector\\crop_upscale_clahe_bbc27872.png",
+        "width": 1000,
+        "height": 800,
+        "blur_score": 3.48,
+        "contrast_std": 43.0,
+        "skew_angle_deg": 0.0,
+        "pass_quality": false,
+        "issues": [
+          "blurry"
+        ],
+        "error": null
+      },
+      "interrupted": true,
+      "findings": [
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "uncertain",
+          "measured_m": null,
+          "threshold_m": 0.9,
+          "confidence": 0.0,
+          "bbox": {
+            "x1": 0.25,
+            "y1": 0.67625,
+            "x2": 0.374,
+            "y2": 0.72375
+          },
+          "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+        },
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "uncertain",
+          "measured_m": null,
+          "threshold_m": 0.9,
+          "confidence": 0.0,
+          "bbox": {
+            "x1": 0.481,
+            "y1": 0.34125,
+            "x2": 0.519,
+            "y2": 0.4875
+          },
+          "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+        }
+      ],
+      "assets": {
+        "input": "./assets/heavy_blur_input.png",
+        "enhanced": "./assets/heavy_blur_enhanced.png",
+        "overlay": "./assets/heavy_blur_overlay.png",
+        "resumed_overlay": "./assets/heavy_blur_resumed.png"
+      },
+      "trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 51.9,
+          "detail": "pass=False | issues=['blurry'] | blur=2.35 | skew=0.0 deg"
+        },
+        {
+          "step": 2,
+          "node": "global_enhance",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 120.6,
+          "detail": "ops=['cubic_upscale_1.00x', 'clahe_lab', 'unsharp_mask'] -> post_issues=['blurry']"
+        },
+        {
+          "step": 3,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 1427.2,
+          "detail": "scale=None px/m | doors=2 | text_rois=3"
+        },
+        {
+          "step": 4,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 739.7,
+          "detail": "1 OCR call(s) - door_1: '' (conf 0.0)"
+        },
+        {
+          "step": 5,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 8.1,
+          "detail": "door_1=uncertain (Nonem); door_2=uncertain (Nonem)"
+        },
+        {
+          "step": 6,
+          "node": "targeted_recrop",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 63.2,
+          "detail": "scale_bar_1:upscale_clahe#1; door_1:upscale_clahe#1"
+        },
+        {
+          "step": 7,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 1034.8,
+          "detail": "2 OCR call(s) - scale_bar_1: '' (conf 0.0); door_1: '' (conf 0.0)"
+        },
+        {
+          "step": 8,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 7.5,
+          "detail": "door_1=uncertain (Nonem); door_2=uncertain (Nonem)"
+        },
+        {
+          "step": 9,
+          "node": "targeted_recrop",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 50.6,
+          "detail": "scale_bar_1:binarize#2; door_1:binarize#2"
+        },
+        {
+          "step": 10,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 864.9,
+          "detail": "2 OCR call(s) - scale_bar_1: '11 =' (conf 0.315); door_1: '1 11 =' (conf 0.351)"
+        },
+        {
+          "step": 11,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 10.6,
+          "detail": "door_1=uncertain (Nonem); door_2=uncertain (Nonem)"
+        }
+      ],
+      "crops": [
+        {
+          "src": "./assets/heavy_blur_crop_0.png",
+          "caption": "Step 2: global_enhance (cubic_upscale_1.00x, clahe_lab, unsharp_mask)"
+        },
+        {
+          "src": "./assets/heavy_blur_crop_1.png",
+          "caption": "scale_bar_1 | upscale_clahe (retry 1) | blur 11.04 -> 13.89"
+        },
+        {
+          "src": "./assets/heavy_blur_crop_2.png",
+          "caption": "door_1 | upscale_clahe (retry 1) | blur 9.56 -> 8.32"
+        },
+        {
+          "src": "./assets/heavy_blur_crop_3.png",
+          "caption": "scale_bar_1 | binarize (retry 2) | blur 11.04 -> 4553.08"
+        },
+        {
+          "src": "./assets/heavy_blur_crop_4.png",
+          "caption": "door_1 | binarize (retry 2) | blur 9.56 -> 3209.52"
+        }
+      ],
+      "resume_overrides": {
+        "scale_px_per_meter": 93.28
+      },
+      "resumed_findings": [
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.072,
+          "threshold_m": 0.9,
+          "confidence": 1.0,
+          "bbox": {
+            "x1": 0.25,
+            "y1": 0.67625,
+            "x2": 0.374,
+            "y2": 0.72375
+          },
+          "reason": "Human scale override (93.28 px/m): Measured 1.07m meets minimum 0.90m (+0.17m)."
+        },
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 0.997,
+          "threshold_m": 0.9,
+          "confidence": 1.0,
+          "bbox": {
+            "x1": 0.481,
+            "y1": 0.34125,
+            "x2": 0.519,
+            "y2": 0.4875
+          },
+          "reason": "Human scale override (93.28 px/m): Measured 1.00m meets minimum 0.90m (+0.10m)."
+        }
+      ],
+      "resumed_trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 51.9,
+          "detail": "pass=False | issues=['blurry'] | blur=2.35 | skew=0.0 deg"
+        },
+        {
+          "step": 2,
+          "node": "global_enhance",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 120.6,
+          "detail": "ops=['cubic_upscale_1.00x', 'clahe_lab', 'unsharp_mask'] -> post_issues=['blurry']"
+        },
+        {
+          "step": 3,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 1427.2,
+          "detail": "scale=None px/m | doors=2 | text_rois=3"
+        },
+        {
+          "step": 4,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 739.7,
+          "detail": "1 OCR call(s) - door_1: '' (conf 0.0)"
+        },
+        {
+          "step": 5,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 8.1,
+          "detail": "door_1=uncertain (Nonem); door_2=uncertain (Nonem)"
+        },
+        {
+          "step": 6,
+          "node": "targeted_recrop",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 63.2,
+          "detail": "scale_bar_1:upscale_clahe#1; door_1:upscale_clahe#1"
+        },
+        {
+          "step": 7,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 1034.8,
+          "detail": "2 OCR call(s) - scale_bar_1: '' (conf 0.0); door_1: '' (conf 0.0)"
+        },
+        {
+          "step": 8,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 7.5,
+          "detail": "door_1=uncertain (Nonem); door_2=uncertain (Nonem)"
+        },
+        {
+          "step": 9,
+          "node": "targeted_recrop",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 50.6,
+          "detail": "scale_bar_1:binarize#2; door_1:binarize#2"
+        },
+        {
+          "step": 10,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 864.9,
+          "detail": "2 OCR call(s) - scale_bar_1: '11 =' (conf 0.315); door_1: '1 11 =' (conf 0.351)"
+        },
+        {
+          "step": 11,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 10.6,
+          "detail": "door_1=uncertain (Nonem); door_2=uncertain (Nonem)"
+        },
+        {
+          "step": 12,
+          "node": "human_review",
+          "tool": "-",
+          "latency_ms": null,
+          "detail": "overrides={'scale_px_per_meter': 93.28}"
+        },
+        {
+          "step": 13,
+          "node": "finalize_report",
+          "tool": "render_annotated_overlay",
+          "latency_ms": 51.3,
+          "detail": "legend={'pass': 2, 'fail': 0, 'uncertain': 0}"
+        }
+      ]
+    },
+    {
+      "key": "missing_scale",
+      "label": "Missing Scale",
+      "blurb": "No scale bar: triggers interrupt() instead of guessing",
+      "sample_id": "synth_031_escalate_trap",
+      "category": "escalate_trap",
+      "rule_min_door_m": 0.9,
+      "scale_true": null,
+      "scale_px_per_meter": null,
+      "scale_confidence": 0.0,
+      "quality": {
+        "ok": true,
+        "image_path": "eval/generated/synth_031_escalate_trap.png",
+        "width": 1000,
+        "height": 800,
+        "blur_score": 865.14,
+        "contrast_std": 49.11,
+        "skew_angle_deg": 0.0,
+        "pass_quality": true,
+        "issues": [],
+        "error": null
+      },
+      "interrupted": true,
+      "findings": [
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "uncertain",
+          "measured_m": null,
+          "threshold_m": 0.9,
+          "confidence": 0.0,
+          "bbox": {
+            "x1": 0.482,
+            "y1": 0.32625,
+            "x2": 0.518,
+            "y2": 0.50375
+          },
+          "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+        },
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "uncertain",
+          "measured_m": null,
+          "threshold_m": 0.9,
+          "confidence": 0.0,
+          "bbox": {
+            "x1": 0.245,
+            "y1": 0.6775,
+            "x2": 0.379,
+            "y2": 0.7225
+          },
+          "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+        }
+      ],
+      "assets": {
+        "input": "./assets/missing_scale_input.png",
+        "enhanced": null,
+        "overlay": "./assets/missing_scale_overlay.png",
+        "resumed_overlay": "./assets/missing_scale_resumed.png"
+      },
+      "trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 54.6,
+          "detail": "pass=True | issues=[] | blur=865.14 | skew=0.0 deg"
+        },
+        {
+          "step": 2,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 681.2,
+          "detail": "scale=None px/m | doors=2 | text_rois=4"
+        },
+        {
+          "step": 3,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 0.0,
+          "detail": "0 OCR call(s)"
+        },
+        {
+          "step": 4,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 7.7,
+          "detail": "door_2=uncertain (Nonem); door_1=uncertain (Nonem)"
+        }
+      ],
+      "crops": [],
+      "resume_overrides": {
+        "scale_px_per_meter": 100.0
+      },
+      "resumed_findings": [
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.18,
+          "threshold_m": 0.9,
+          "confidence": 1.0,
+          "bbox": {
+            "x1": 0.482,
+            "y1": 0.32625,
+            "x2": 0.518,
+            "y2": 0.50375
+          },
+          "reason": "Human scale override (100.0 px/m): Measured 1.18m meets minimum 0.90m (+0.28m)."
+        },
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.1,
+          "threshold_m": 0.9,
+          "confidence": 1.0,
+          "bbox": {
+            "x1": 0.245,
+            "y1": 0.6775,
+            "x2": 0.379,
+            "y2": 0.7225
+          },
+          "reason": "Human scale override (100.0 px/m): Measured 1.10m meets minimum 0.90m (+0.20m)."
+        }
+      ],
+      "resumed_trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 54.6,
+          "detail": "pass=True | issues=[] | blur=865.14 | skew=0.0 deg"
+        },
+        {
+          "step": 2,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 681.2,
+          "detail": "scale=None px/m | doors=2 | text_rois=4"
+        },
+        {
+          "step": 3,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 0.0,
+          "detail": "0 OCR call(s)"
+        },
+        {
+          "step": 4,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 7.7,
+          "detail": "door_2=uncertain (Nonem); door_1=uncertain (Nonem)"
+        },
+        {
+          "step": 5,
+          "node": "human_review",
+          "tool": "-",
+          "latency_ms": null,
+          "detail": "overrides={'scale_px_per_meter': 100.0}"
+        },
+        {
+          "step": 6,
+          "node": "finalize_report",
+          "tool": "render_annotated_overlay",
+          "latency_ms": 34.9,
+          "detail": "legend={'pass': 2, 'fail': 0, 'uncertain': 0}"
+        }
+      ]
+    },
+    {
+      "key": "ocr_conflict",
+      "label": "OCR Lie Trap",
+      "blurb": "Printed text lies (1.18m vs 0.70m gap): caught & escalated",
+      "sample_id": "synth_034_escalate_trap",
+      "category": "escalate_trap",
+      "rule_min_door_m": 0.9,
+      "scale_true": 95.8,
+      "scale_px_per_meter": 96.667,
+      "scale_confidence": 0.95,
+      "quality": {
+        "ok": true,
+        "image_path": "eval/generated/synth_034_escalate_trap.png",
+        "width": 1000,
+        "height": 800,
+        "blur_score": 953.08,
+        "contrast_std": 50.83,
+        "skew_angle_deg": 0.0,
+        "pass_quality": true,
+        "issues": [],
+        "error": null
+      },
+      "interrupted": true,
+      "findings": [
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.0759,
+          "threshold_m": 0.9,
+          "confidence": 0.95,
+          "bbox": {
+            "x1": 0.482,
+            "y1": 0.335,
+            "x2": 0.518,
+            "y2": 0.495
+          },
+          "reason": "Measured 1.08m meets minimum 0.90m (+0.18m)."
+        },
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "uncertain",
+          "measured_m": 0.7034,
+          "threshold_m": 0.9,
+          "confidence": 0.566,
+          "bbox": {
+            "x1": 0.266,
+            "y1": 0.6775,
+            "x2": 0.358,
+            "y2": 0.7225
+          },
+          "reason": "Scale-vs-OCR mismatch of 40.4% (geometry=0.70m vs OCR=1.18m)."
+        }
+      ],
+      "assets": {
+        "input": "./assets/ocr_conflict_input.png",
+        "enhanced": null,
+        "overlay": "./assets/ocr_conflict_overlay.png",
+        "resumed_overlay": "./assets/ocr_conflict_resumed.png"
+      },
+      "trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 42.0,
+          "detail": "pass=True | issues=[] | blur=953.08 | skew=0.0 deg"
+        },
+        {
+          "step": 2,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 1310.7,
+          "detail": "scale=96.667 px/m | doors=2 | text_rois=5"
+        },
+        {
+          "step": 3,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 0.0,
+          "detail": "0 OCR call(s)"
+        },
+        {
+          "step": 4,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 7.4,
+          "detail": "door_2=pass (1.0759m); door_1=uncertain (0.7034m)"
+        },
+        {
+          "step": 5,
+          "node": "targeted_recrop",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 21.4,
+          "detail": "door_1:upscale_clahe#1"
+        },
+        {
+          "step": 6,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 1009.0,
+          "detail": "1 OCR call(s) - door_1: '1.18 m' (conf 0.997)"
+        },
+        {
+          "step": 7,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 12.9,
+          "detail": "door_2=pass (1.0759m); door_1=uncertain (0.7034m)"
+        },
+        {
+          "step": 8,
+          "node": "targeted_recrop",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 22.6,
+          "detail": "door_1:binarize#2"
+        },
+        {
+          "step": 9,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 464.8,
+          "detail": "1 OCR call(s) - door_1: '1.18m' (conf 1.0)"
+        },
+        {
+          "step": 10,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 36.1,
+          "detail": "door_2=pass (1.0759m); door_1=uncertain (0.7034m)"
+        }
+      ],
+      "crops": [
+        {
+          "src": "./assets/ocr_conflict_crop_0.png",
+          "caption": "door_1 | upscale_clahe (retry 1) | blur 6312.92 -> 286.62"
+        },
+        {
+          "src": "./assets/ocr_conflict_crop_1.png",
+          "caption": "door_1 | binarize (retry 2) | blur 6312.92 -> 10100.47"
+        }
+      ],
+      "resume_overrides": {
+        "scale_px_per_meter": 95.8
+      },
+      "resumed_findings": [
+        {
+          "finding_id": "door_2",
+          "rule": "min_door_width >= 0.90m",
+          "status": "pass",
+          "measured_m": 1.0856,
+          "threshold_m": 0.9,
+          "confidence": 1.0,
+          "bbox": {
+            "x1": 0.482,
+            "y1": 0.335,
+            "x2": 0.518,
+            "y2": 0.495
+          },
+          "reason": "Human scale override (95.8 px/m): Measured 1.09m meets minimum 0.90m (+0.19m)."
+        },
+        {
+          "finding_id": "door_1",
+          "rule": "min_door_width >= 0.90m",
+          "status": "fail",
+          "measured_m": 0.7098,
+          "threshold_m": 0.9,
+          "confidence": 1.0,
+          "bbox": {
+            "x1": 0.266,
+            "y1": 0.6775,
+            "x2": 0.358,
+            "y2": 0.7225
+          },
+          "reason": "Human scale override (95.8 px/m): Measured 0.71m below minimum 0.90m (-0.19m)."
+        }
+      ],
+      "resumed_trace": [
+        {
+          "step": 1,
+          "node": "quality_gate",
+          "tool": "assess_image_quality",
+          "latency_ms": 42.0,
+          "detail": "pass=True | issues=[] | blur=953.08 | skew=0.0 deg"
+        },
+        {
+          "step": 2,
+          "node": "detect_layout",
+          "tool": "detect_scale_and_regions",
+          "latency_ms": 1310.7,
+          "detail": "scale=96.667 px/m | doors=2 | text_rois=5"
+        },
+        {
+          "step": 3,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 0.0,
+          "detail": "0 OCR call(s)"
+        },
+        {
+          "step": 4,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 7.4,
+          "detail": "door_2=pass (1.0759m); door_1=uncertain (0.7034m)"
+        },
+        {
+          "step": 5,
+          "node": "targeted_recrop",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 21.4,
+          "detail": "door_1:upscale_clahe#1"
+        },
+        {
+          "step": 6,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 1009.0,
+          "detail": "1 OCR call(s) - door_1: '1.18 m' (conf 0.997)"
+        },
+        {
+          "step": 7,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 12.9,
+          "detail": "door_2=pass (1.0759m); door_1=uncertain (0.7034m)"
+        },
+        {
+          "step": 8,
+          "node": "targeted_recrop",
+          "tool": "crop_and_enhance_roi",
+          "latency_ms": 22.6,
+          "detail": "door_1:binarize#2"
+        },
+        {
+          "step": 9,
+          "node": "extract_dimensions",
+          "tool": "read_dimension_ocr",
+          "latency_ms": 464.8,
+          "detail": "1 OCR call(s) - door_1: '1.18m' (conf 1.0)"
+        },
+        {
+          "step": 10,
+          "node": "cross_check_math",
+          "tool": "measure_spatial_clearance",
+          "latency_ms": 36.1,
+          "detail": "door_2=pass (1.0759m); door_1=uncertain (0.7034m)"
+        },
+        {
+          "step": 11,
+          "node": "human_review",
+          "tool": "-",
+          "latency_ms": null,
+          "detail": "overrides={'scale_px_per_meter': 95.8}"
+        },
+        {
+          "step": 12,
+          "node": "finalize_report",
+          "tool": "render_annotated_overlay",
+          "latency_ms": 38.9,
+          "detail": "legend={'pass': 1, 'fail': 1, 'uncertain': 0}"
+        }
+      ]
+    }
+  ]
+}
