@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T14:16:42+00:00",
+  "generated_at_utc": "2026-12-23T14:37:30+00:00",
   "manifest_path": "eval/manifest.jsonl",
   "tool_mode": "mcp",
   "systems": {
@@ -29,8 +29,8 @@
         "scale_recovered": "21/32",
         "dimension_mae_m": 0.0048,
         "matched_doors_for_mae": 42,
-        "median_latency_ms": 2032.4,
-        "p95_latency_ms": 3708.7,
+        "median_latency_ms": 2388.4,
+        "p95_latency_ms": 4106.2,
         "avg_retries_per_image": 0,
         "avg_tool_calls_per_image": 4.09,
         "by_category": {
@@ -40,7 +40,7 @@
             "escalated": 4,
             "false_pass": 0,
             "scale_recovered": "3/7",
-            "median_latency_ms": 1885.0
+            "median_latency_ms": 2445.3
           },
           "clean": {
             "n": 8,
@@ -48,7 +48,7 @@
             "escalated": 0,
             "false_pass": 0,
             "scale_recovered": "8/8",
-            "median_latency_ms": 3123.3
+            "median_latency_ms": 3195.3
           },
           "clearance_violation": {
             "n": 8,
@@ -56,7 +56,7 @@
             "escalated": 0,
             "false_pass": 0,
             "scale_recovered": "8/8",
-            "median_latency_ms": 2720.2
+            "median_latency_ms": 2715.0
           },
           "escalate_trap": {
             "n": 5,
@@ -64,7 +64,7 @@
             "escalated": 3,
             "false_pass": 0,
             "scale_recovered": "2/2",
-            "median_latency_ms": 1587.0
+            "median_latency_ms": 2103.0
           },
           "skewed": {
             "n": 7,
@@ -72,7 +72,7 @@
             "escalated": 7,
             "false_pass": 0,
             "scale_recovered": "0/7",
-            "median_latency_ms": 511.2
+            "median_latency_ms": 659.0
           }
         }
       },
@@ -84,29 +84,29 @@
     "system_c_mcp_langgraph": {
       "synthetic": {
         "n": 35,
-        "verdict_accuracy": 0.7143,
+        "verdict_accuracy": 0.8857,
         "violation_tp_fp_fn": {
-          "tp": 10,
+          "tp": 13,
           "fp": 0,
-          "fn": 5
+          "fn": 2
         },
         "violation_precision": 1.0,
-        "violation_recall": 0.6667,
-        "violation_f1": 0.8,
+        "violation_recall": 0.8667,
+        "violation_f1": 0.9286,
         "false_pass_rate": 0.0,
         "false_pass_count": "0/18",
         "trap_escalation_recall": 1.0,
         "trap_caught": "5/5",
-        "false_escalation_rate": 0.3333,
-        "false_escalations": "10/30",
-        "scale_recovery_rate": 0.7188,
-        "scale_recovered": "23/32",
-        "dimension_mae_m": 0.0048,
-        "matched_doors_for_mae": 46,
-        "median_latency_ms": 2326.3,
-        "p95_latency_ms": 4157.2,
-        "avg_retries_per_image": 1.171,
-        "avg_tool_calls_per_image": 7.94,
+        "false_escalation_rate": 0.1333,
+        "false_escalations": "4/30",
+        "scale_recovery_rate": 0.875,
+        "scale_recovered": "28/32",
+        "dimension_mae_m": 0.0051,
+        "matched_doors_for_mae": 56,
+        "median_latency_ms": 1393.6,
+        "p95_latency_ms": 5539.0,
+        "avg_retries_per_image": 0.971,
+        "avg_tool_calls_per_image": 5.74,
         "by_category": {
           "blurred_or_low_contrast": {
             "n": 7,
@@ -114,15 +114,15 @@
             "escalated": 4,
             "false_pass": 0,
             "scale_recovered": "3/7",
-            "median_latency_ms": 3380.3
+            "median_latency_ms": 3990.7
           },
           "clean": {
             "n": 8,
-            "correct_verdict": 7,
-            "escalated": 1,
+            "correct_verdict": 8,
+            "escalated": 0,
             "false_pass": 0,
             "scale_recovered": "8/8",
-            "median_latency_ms": 2346.1
+            "median_latency_ms": 1243.8
           },
           "clearance_violation": {
             "n": 8,
@@ -130,7 +130,7 @@
             "escalated": 0,
             "false_pass": 0,
             "scale_recovered": "8/8",
-            "median_latency_ms": 2177.5
+            "median_latency_ms": 1153.0
           },
           "escalate_trap": {
             "n": 5,
@@ -138,15 +138,15 @@
             "escalated": 5,
             "false_pass": 0,
             "scale_recovered": "2/2",
-            "median_latency_ms": 1606.9
+            "median_latency_ms": 622.0
           },
           "skewed": {
             "n": 7,
-            "correct_verdict": 2,
-            "escalated": 5,
+            "correct_verdict": 7,
+            "escalated": 0,
             "false_pass": 0,
-            "scale_recovered": "2/7",
-            "median_latency_ms": 2370.6
+            "scale_recovered": "7/7",
+            "median_latency_ms": 2378.9
           }
         }
       },
@@ -180,7 +180,7 @@
           0.0058
         ],
         "doors_detected": 2,
-        "latency_ms": 4753.6,
+        "latency_ms": 4949.6,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -229,7 +229,7 @@
           0.0011
         ],
         "doors_detected": 2,
-        "latency_ms": 3708.7,
+        "latency_ms": 4106.2,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -278,7 +278,7 @@
           0.0082
         ],
         "doors_detected": 2,
-        "latency_ms": 3422.3,
+        "latency_ms": 3636.5,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -327,7 +327,7 @@
           0.0064
         ],
         "doors_detected": 2,
-        "latency_ms": 2820.2,
+        "latency_ms": 2780.5,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -376,7 +376,7 @@
           0.0067
         ],
         "doors_detected": 2,
-        "latency_ms": 2307.7,
+        "latency_ms": 2349.4,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -425,7 +425,7 @@
           0.0017
         ],
         "doors_detected": 2,
-        "latency_ms": 2550.3,
+        "latency_ms": 2634.2,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -474,7 +474,7 @@
           0.0021
         ],
         "doors_detected": 2,
-        "latency_ms": 2824.3,
+        "latency_ms": 2868.8,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -523,7 +523,7 @@
           0.0062
         ],
         "doors_detected": 2,
-        "latency_ms": 3488.1,
+        "latency_ms": 3521.8,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -572,7 +572,7 @@
           0.0064
         ],
         "doors_detected": 2,
-        "latency_ms": 3092.4,
+        "latency_ms": 3036.9,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -621,7 +621,7 @@
           0.0055
         ],
         "doors_detected": 2,
-        "latency_ms": 2368.2,
+        "latency_ms": 2502.6,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -670,7 +670,7 @@
           0.0088
         ],
         "doors_detected": 2,
-        "latency_ms": 2991.9,
+        "latency_ms": 3160.1,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -719,7 +719,7 @@
           0.0081
         ],
         "doors_detected": 2,
-        "latency_ms": 2032.4,
+        "latency_ms": 2163.9,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -768,7 +768,7 @@
           0.0103
         ],
         "doors_detected": 2,
-        "latency_ms": 2787.4,
+        "latency_ms": 2755.1,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -817,7 +817,7 @@
           0.0029
         ],
         "doors_detected": 2,
-        "latency_ms": 2807.2,
+        "latency_ms": 2949.1,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -866,7 +866,7 @@
           0.0046
         ],
         "doors_detected": 2,
-        "latency_ms": 1995.6,
+        "latency_ms": 1963.3,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -915,7 +915,7 @@
           0.0064
         ],
         "doors_detected": 2,
-        "latency_ms": 2653.0,
+        "latency_ms": 2674.9,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -961,7 +961,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 1,
-        "latency_ms": 805.5,
+        "latency_ms": 784.6,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1000,7 +1000,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 1,
-        "latency_ms": 870.6,
+        "latency_ms": 801.2,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1039,7 +1039,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 1,
-        "latency_ms": 886.0,
+        "latency_ms": 829.5,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1078,7 +1078,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 1,
-        "latency_ms": 493.5,
+        "latency_ms": 471.1,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1117,7 +1117,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 1,
-        "latency_ms": 511.2,
+        "latency_ms": 480.9,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1156,7 +1156,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 1,
-        "latency_ms": 500.0,
+        "latency_ms": 525.3,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1195,7 +1195,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 1,
-        "latency_ms": 484.3,
+        "latency_ms": 659.0,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1234,7 +1234,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 1778.2,
+        "latency_ms": 2343.2,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1283,7 +1283,7 @@
           0.0023
         ],
         "doors_detected": 2,
-        "latency_ms": 2024.0,
+        "latency_ms": 3490.7,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1329,7 +1329,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 1193.0,
+        "latency_ms": 1890.3,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1378,7 +1378,7 @@
           0.0004
         ],
         "doors_detected": 2,
-        "latency_ms": 2299.3,
+        "latency_ms": 3186.5,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1424,7 +1424,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 2326.7,
+        "latency_ms": 3115.9,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1473,7 +1473,7 @@
           0.0094
         ],
         "doors_detected": 2,
-        "latency_ms": 1743.5,
+        "latency_ms": 2445.3,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1519,7 +1519,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 1885.0,
+        "latency_ms": 2388.4,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1565,7 +1565,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 1342.1,
+        "latency_ms": 1920.0,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1611,7 +1611,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 1256.7,
+        "latency_ms": 1732.4,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1657,7 +1657,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 1587.0,
+        "latency_ms": 2103.0,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1706,7 +1706,7 @@
           0.0041
         ],
         "doors_detected": 2,
-        "latency_ms": 2030.5,
+        "latency_ms": 2324.2,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1755,7 +1755,7 @@
           0.0021
         ],
         "doors_detected": 2,
-        "latency_ms": 2129.0,
+        "latency_ms": 2367.4,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
@@ -1806,11 +1806,11 @@
           0.0058
         ],
         "doors_detected": 2,
-        "latency_ms": 2157.6,
+        "latency_ms": 1037.1,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -1857,11 +1857,11 @@
           0.0011
         ],
         "doors_detected": 2,
-        "latency_ms": 2326.3,
+        "latency_ms": 1509.4,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -1908,11 +1908,11 @@
           0.0082
         ],
         "doors_detected": 2,
-        "latency_ms": 2398.0,
+        "latency_ms": 1357.0,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -1946,10 +1946,10 @@
         "gt_should_escalate": false,
         "gt_any_narrow_door": false,
         "pred_has_violation": false,
-        "pred_escalated": true,
-        "pred_confident_pass": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
         "false_pass": false,
-        "correct_verdict": false,
+        "correct_verdict": true,
         "scale_true": 96.41,
         "scale_pred": 96.8,
         "scale_recovered_10pct": true,
@@ -1959,30 +1959,25 @@
           0.0064
         ],
         "doors_detected": 2,
-        "latency_ms": 3684.7,
+        "latency_ms": 1264.6,
         "global_retries": 0,
-        "recrop_events": 2,
-        "total_retries": 2,
-        "tool_calls": 11,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
           "extract_dimensions",
           "cross_check_math",
-          "targeted_recrop",
-          "extract_dimensions",
-          "cross_check_math",
-          "targeted_recrop",
-          "extract_dimensions",
-          "cross_check_math"
+          "finalize_report"
         ],
         "findings": [
           {
             "finding_id": "door_2",
-            "status": "uncertain",
+            "status": "pass",
             "measured_m": 1.1364,
-            "confidence": 0.1,
-            "reason": "Scale-vs-OCR mismatch of 89.9% (geometry=1.14m vs OCR=11.30m)."
+            "confidence": 0.949,
+            "reason": "Measured 1.14m meets minimum 0.90m (+0.24m)."
           },
           {
             "finding_id": "door_1",
@@ -2015,11 +2010,11 @@
           0.0067
         ],
         "doors_detected": 2,
-        "latency_ms": 2021.0,
+        "latency_ms": 974.2,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2066,20 +2061,14 @@
           0.0017
         ],
         "doors_detected": 2,
-        "latency_ms": 3552.5,
+        "latency_ms": 1223.1,
         "global_retries": 0,
-        "recrop_events": 2,
-        "total_retries": 2,
-        "tool_calls": 12,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
-          "extract_dimensions",
-          "cross_check_math",
-          "targeted_recrop",
-          "extract_dimensions",
-          "cross_check_math",
-          "targeted_recrop",
           "extract_dimensions",
           "cross_check_math",
           "finalize_report"
@@ -2123,11 +2112,11 @@
           0.0021
         ],
         "doors_detected": 2,
-        "latency_ms": 2365.8,
+        "latency_ms": 1169.4,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2174,11 +2163,11 @@
           0.0062
         ],
         "doors_detected": 2,
-        "latency_ms": 2280.2,
+        "latency_ms": 1312.3,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2225,11 +2214,11 @@
           0.0064
         ],
         "doors_detected": 2,
-        "latency_ms": 2200.5,
+        "latency_ms": 1205.8,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2276,11 +2265,11 @@
           0.0055
         ],
         "doors_detected": 2,
-        "latency_ms": 2490.8,
+        "latency_ms": 1393.6,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2327,11 +2316,11 @@
           0.0088
         ],
         "doors_detected": 2,
-        "latency_ms": 2207.3,
+        "latency_ms": 1180.6,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2378,11 +2367,11 @@
           0.0081
         ],
         "doors_detected": 2,
-        "latency_ms": 2040.2,
+        "latency_ms": 1095.7,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2429,11 +2418,11 @@
           0.0103
         ],
         "doors_detected": 2,
-        "latency_ms": 2054.9,
+        "latency_ms": 1059.5,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2480,11 +2469,11 @@
           0.0029
         ],
         "doors_detected": 2,
-        "latency_ms": 2154.5,
+        "latency_ms": 1336.6,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2531,11 +2520,11 @@
           0.0046
         ],
         "doors_detected": 2,
-        "latency_ms": 2035.7,
+        "latency_ms": 1081.8,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 6,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -2582,20 +2571,14 @@
           0.0064
         ],
         "doors_detected": 2,
-        "latency_ms": 3519.1,
+        "latency_ms": 1125.5,
         "global_retries": 0,
-        "recrop_events": 2,
-        "total_retries": 2,
-        "tool_calls": 12,
+        "recrop_events": 0,
+        "total_retries": 0,
+        "tool_calls": 4,
         "path": [
           "quality_gate",
           "detect_layout",
-          "extract_dimensions",
-          "cross_check_math",
-          "targeted_recrop",
-          "extract_dimensions",
-          "cross_check_math",
-          "targeted_recrop",
           "extract_dimensions",
           "cross_check_math",
           "finalize_report"
@@ -2639,11 +2622,11 @@
           0.003
         ],
         "doors_detected": 2,
-        "latency_ms": 3445.2,
+        "latency_ms": 2372.1,
         "global_retries": 1,
         "recrop_events": 0,
         "total_retries": 1,
-        "tool_calls": 7,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
@@ -2691,11 +2674,11 @@
           0.0063
         ],
         "doors_detected": 2,
-        "latency_ms": 3528.2,
+        "latency_ms": 2490.4,
         "global_retries": 1,
         "recrop_events": 0,
         "total_retries": 1,
-        "tool_calls": 7,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
@@ -2729,43 +2712,47 @@
         "gt_has_violation": true,
         "gt_should_escalate": false,
         "gt_any_narrow_door": true,
-        "pred_has_violation": false,
-        "pred_escalated": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
         "pred_confident_pass": false,
         "false_pass": false,
-        "correct_verdict": false,
+        "correct_verdict": true,
         "scale_true": 108.83,
-        "scale_pred": null,
-        "scale_recovered_10pct": false,
-        "scale_err_pct": null,
-        "door_errors_m": [],
+        "scale_pred": 109.2,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.34,
+        "door_errors_m": [
+          0.001,
+          0.0109
+        ],
         "doors_detected": 2,
-        "latency_ms": 2280.4,
+        "latency_ms": 2545.0,
         "global_retries": 1,
         "recrop_events": 0,
         "total_retries": 1,
-        "tool_calls": 6,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
           "detect_layout",
           "extract_dimensions",
-          "cross_check_math"
+          "cross_check_math",
+          "finalize_report"
         ],
         "findings": [
           {
             "finding_id": "door_2",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "pass",
+            "measured_m": 0.989,
+            "confidence": 0.95,
+            "reason": "Measured 0.99m meets minimum 0.90m (+0.09m)."
           },
           {
             "finding_id": "door_1",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "fail",
+            "measured_m": 0.7509,
+            "confidence": 0.95,
+            "reason": "Measured 0.75m below minimum 0.90m (-0.15m)."
           }
         ]
       },
@@ -2778,42 +2765,46 @@
         "gt_should_escalate": false,
         "gt_any_narrow_door": false,
         "pred_has_violation": false,
-        "pred_escalated": true,
-        "pred_confident_pass": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
         "false_pass": false,
-        "correct_verdict": false,
+        "correct_verdict": true,
         "scale_true": 101.77,
-        "scale_pred": null,
-        "scale_recovered_10pct": false,
-        "scale_err_pct": null,
-        "door_errors_m": [],
+        "scale_pred": 102.667,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.88,
+        "door_errors_m": [
+          0.0007,
+          0.0101
+        ],
         "doors_detected": 2,
-        "latency_ms": 2370.6,
+        "latency_ms": 1620.9,
         "global_retries": 1,
         "recrop_events": 0,
         "total_retries": 1,
-        "tool_calls": 6,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
           "detect_layout",
           "extract_dimensions",
-          "cross_check_math"
+          "cross_check_math",
+          "finalize_report"
         ],
         "findings": [
           {
             "finding_id": "door_1",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "pass",
+            "measured_m": 1.1493,
+            "confidence": 0.855,
+            "reason": "Measured 1.15m meets minimum 0.90m (+0.25m)."
           },
           {
             "finding_id": "door_2",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "pass",
+            "measured_m": 1.1299,
+            "confidence": 0.855,
+            "reason": "Measured 1.13m meets minimum 0.90m (+0.23m)."
           }
         ]
       },
@@ -2825,43 +2816,47 @@
         "gt_has_violation": true,
         "gt_should_escalate": false,
         "gt_any_narrow_door": true,
-        "pred_has_violation": false,
-        "pred_escalated": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
         "pred_confident_pass": false,
         "false_pass": false,
-        "correct_verdict": false,
+        "correct_verdict": true,
         "scale_true": 96.82,
-        "scale_pred": null,
-        "scale_recovered_10pct": false,
-        "scale_err_pct": null,
-        "door_errors_m": [],
+        "scale_pred": 97.2,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.39,
+        "door_errors_m": [
+          0.0077,
+          0.0096
+        ],
         "doors_detected": 2,
-        "latency_ms": 2312.9,
+        "latency_ms": 2378.9,
         "global_retries": 1,
         "recrop_events": 0,
         "total_retries": 1,
-        "tool_calls": 6,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
           "detect_layout",
           "extract_dimensions",
-          "cross_check_math"
+          "cross_check_math",
+          "finalize_report"
         ],
         "findings": [
           {
             "finding_id": "door_2",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "pass",
+            "measured_m": 0.9877,
+            "confidence": 0.949,
+            "reason": "Measured 0.99m meets minimum 0.90m (+0.09m)."
           },
           {
             "finding_id": "door_1",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "fail",
+            "measured_m": 0.6996,
+            "confidence": 0.949,
+            "reason": "Measured 0.70m below minimum 0.90m (-0.20m)."
           }
         ]
       },
@@ -2874,42 +2869,46 @@
         "gt_should_escalate": false,
         "gt_any_narrow_door": false,
         "pred_has_violation": false,
-        "pred_escalated": true,
-        "pred_confident_pass": false,
+        "pred_escalated": false,
+        "pred_confident_pass": true,
         "false_pass": false,
-        "correct_verdict": false,
+        "correct_verdict": true,
         "scale_true": 105.2,
-        "scale_pred": null,
-        "scale_recovered_10pct": false,
-        "scale_err_pct": null,
-        "door_errors_m": [],
+        "scale_pred": 106.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.76,
+        "door_errors_m": [
+          0.0055,
+          0.0089
+        ],
         "doors_detected": 2,
-        "latency_ms": 3104.2,
+        "latency_ms": 1899.8,
         "global_retries": 1,
         "recrop_events": 0,
         "total_retries": 1,
-        "tool_calls": 6,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
           "detect_layout",
           "extract_dimensions",
-          "cross_check_math"
+          "cross_check_math",
+          "finalize_report"
         ],
         "findings": [
           {
             "finding_id": "door_2",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "pass",
+            "measured_m": 1.0755,
+            "confidence": 0.95,
+            "reason": "Measured 1.08m meets minimum 0.90m (+0.18m)."
           },
           {
             "finding_id": "door_1",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "pass",
+            "measured_m": 0.9811,
+            "confidence": 0.95,
+            "reason": "Measured 0.98m meets minimum 0.90m (+0.08m)."
           }
         ]
       },
@@ -2921,43 +2920,47 @@
         "gt_has_violation": true,
         "gt_should_escalate": false,
         "gt_any_narrow_door": true,
-        "pred_has_violation": false,
-        "pred_escalated": true,
+        "pred_has_violation": true,
+        "pred_escalated": false,
         "pred_confident_pass": false,
         "false_pass": false,
-        "correct_verdict": false,
+        "correct_verdict": true,
         "scale_true": 106.26,
-        "scale_pred": null,
-        "scale_recovered_10pct": false,
-        "scale_err_pct": null,
-        "door_errors_m": [],
+        "scale_pred": 107.0,
+        "scale_recovered_10pct": true,
+        "scale_err_pct": 0.7,
+        "door_errors_m": [
+          0.0035,
+          0.0077
+        ],
         "doors_detected": 2,
-        "latency_ms": 2129.4,
+        "latency_ms": 3446.6,
         "global_retries": 1,
         "recrop_events": 0,
         "total_retries": 1,
-        "tool_calls": 6,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
           "detect_layout",
           "extract_dimensions",
-          "cross_check_math"
+          "cross_check_math",
+          "finalize_report"
         ],
         "findings": [
           {
             "finding_id": "door_2",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "pass",
+            "measured_m": 1.0935,
+            "confidence": 0.949,
+            "reason": "Measured 1.09m meets minimum 0.90m (+0.19m)."
           },
           {
             "finding_id": "door_1",
-            "status": "uncertain",
-            "measured_m": null,
-            "confidence": 0.0,
-            "reason": "Missing or non-positive scale_px_per_meter; escalating rather than guessing."
+            "status": "fail",
+            "measured_m": 0.7477,
+            "confidence": 0.949,
+            "reason": "Measured 0.75m below minimum 0.90m (-0.15m)."
           }
         ]
       },
@@ -2980,7 +2983,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 3380.3,
+        "latency_ms": 3990.7,
         "global_retries": 1,
         "recrop_events": 4,
         "total_retries": 5,
@@ -3037,18 +3040,15 @@
           0.0023
         ],
         "doors_detected": 2,
-        "latency_ms": 2618.4,
+        "latency_ms": 1611.9,
         "global_retries": 1,
-        "recrop_events": 1,
-        "total_retries": 2,
-        "tool_calls": 10,
+        "recrop_events": 0,
+        "total_retries": 1,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
           "detect_layout",
-          "extract_dimensions",
-          "cross_check_math",
-          "targeted_recrop",
           "extract_dimensions",
           "cross_check_math",
           "finalize_report"
@@ -3089,7 +3089,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 3528.3,
+        "latency_ms": 4798.2,
         "global_retries": 1,
         "recrop_events": 4,
         "total_retries": 5,
@@ -3146,11 +3146,11 @@
           0.0004
         ],
         "doors_detected": 2,
-        "latency_ms": 2125.1,
+        "latency_ms": 1792.8,
         "global_retries": 1,
         "recrop_events": 0,
         "total_retries": 1,
-        "tool_calls": 7,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
@@ -3195,7 +3195,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 5037.9,
+        "latency_ms": 6491.7,
         "global_retries": 1,
         "recrop_events": 4,
         "total_retries": 5,
@@ -3252,11 +3252,11 @@
           0.0094
         ],
         "doors_detected": 2,
-        "latency_ms": 1985.3,
+        "latency_ms": 1434.2,
         "global_retries": 1,
         "recrop_events": 0,
         "total_retries": 1,
-        "tool_calls": 7,
+        "tool_calls": 5,
         "path": [
           "quality_gate",
           "global_enhance",
@@ -3301,7 +3301,7 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 4157.2,
+        "latency_ms": 5539.0,
         "global_retries": 1,
         "recrop_events": 4,
         "total_retries": 5,
@@ -3355,11 +3355,11 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 1437.1,
+        "latency_ms": 569.9,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 5,
+        "tool_calls": 3,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -3402,11 +3402,11 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 1606.9,
+        "latency_ms": 622.0,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 5,
+        "tool_calls": 3,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -3449,11 +3449,11 @@
         "scale_err_pct": null,
         "door_errors_m": [],
         "doors_detected": 2,
-        "latency_ms": 1508.3,
+        "latency_ms": 613.9,
         "global_retries": 0,
         "recrop_events": 0,
         "total_retries": 0,
-        "tool_calls": 5,
+        "tool_calls": 3,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -3499,11 +3499,11 @@
           0.0041
         ],
         "doors_detected": 2,
-        "latency_ms": 3166.7,
+        "latency_ms": 2059.7,
         "global_retries": 0,
         "recrop_events": 2,
         "total_retries": 2,
-        "tool_calls": 11,
+        "tool_calls": 9,
         "path": [
           "quality_gate",
           "detect_layout",
@@ -3555,11 +3555,11 @@
           0.0021
         ],
         "doors_detected": 2,
-        "latency_ms": 3147.3,
+        "latency_ms": 2557.5,
         "global_retries": 0,
         "recrop_events": 2,
         "total_retries": 2,
-        "tool_calls": 11,
+        "tool_calls": 9,
         "path": [
           "quality_gate",
           "detect_layout",

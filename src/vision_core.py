@@ -549,6 +549,15 @@ def _detect_scale_bar(
     img_bgr: np.ndarray, wall_mask: np.ndarray, w: int, h: int
 ) -> tuple[list[DetectedRegion], Optional[float], float, str]:
     """Detect a solid horizontal scale bar in the bottom 22% / top 12% margins."""
+    ys, xs = np.nonzero(wall_mask)
+    if ys.size > 0 and xs.size > 0:
+        cy0, cy1 = int(ys.min()), int(ys.max()) + 1
+        cx0, cx1 = int(xs.min()), int(xs.max()) + 1
+        ch = max(1, cy1 - cy0)
+        cw = max(1, cx1 - cx0)
+    else:
+        cy0, ch, cw = 0, h, w
+
     num_labels, _, stats, _ = cv2.connectedComponentsWithStats(wall_mask, connectivity=8)
     raw_bars: list[tuple[int, int, int, int, float]] = []
     for lbl in range(1, num_labels):
@@ -557,14 +566,14 @@ def _detect_scale_bar(
         bw = int(stats[lbl, cv2.CC_STAT_WIDTH])
         bh = int(stats[lbl, cv2.CC_STAT_HEIGHT])
         area = float(stats[lbl, cv2.CC_STAT_AREA])
-        in_margin = (y >= int(0.78 * h)) or (y + bh <= int(0.12 * h))
+        in_margin = (y >= cy0 + int(0.78 * ch)) or (y + bh <= cy0 + int(0.12 * ch))
         if not in_margin:
             continue
         aspect = bw / max(1.0, float(bh))
         fill = area / max(1.0, float(bw * bh))
         if (
-            0.05 * w <= bw <= 0.45 * w
-            and 2 <= bh <= max(20, int(0.03 * h))
+            0.05 * cw <= bw <= 0.45 * cw
+            and 2 <= bh <= max(20, int(0.03 * ch))
             and 6.0 <= aspect <= 60.0
             and fill >= 0.60
         ):

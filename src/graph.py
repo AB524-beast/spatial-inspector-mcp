@@ -115,6 +115,10 @@ def _pair_doorways_to_text(
             if best_t
             else None
         )
+        seed_text = best_t.get("label", "") if best_t else ""
+        seed_conf = float(best_t.get("confidence", 0.0)) if best_t else 0.0
+        seed_m, _ = parse_dimension_to_meters(seed_text)
+        has_strong_seed = (seed_m is not None) and (seed_conf >= CONF_THRESHOLD)
         paired.append(
             {
                 "roi_id": d["region_id"],
@@ -122,13 +126,13 @@ def _pair_doorways_to_text(
                 "gap_px": gap_px,
                 "text_bbox": text_bbox_list,
                 "crop_path": None,
-                "ocr_text": "",
-                "ocr_meters": None,
-                "confidence": 0.0,
+                "ocr_text": seed_text if seed_m is not None else "",
+                "ocr_meters": seed_m,
+                "confidence": seed_conf if seed_m is not None else 0.0,
                 "retry_count": 0,
-                "strategy_used": "raw",
+                "strategy_used": "full_image_ocr" if has_strong_seed else "raw",
                 "attempted_ops": [],
-                "needs_ocr": text_bbox_list is not None,
+                "needs_ocr": (text_bbox_list is not None) and (not has_strong_seed),
             }
         )
     return paired
